@@ -17,7 +17,6 @@ export const App = () => {
 	const handleApplyState = (newState: ArticleStateType) => {
 		setAppliedState(newState);
 	};
-
 	return (
 		<main
 			className={clsx(styles.main)}
