@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowButton } from 'src/ui/arrow-button';
 import { Button } from 'src/ui/button';
 import { Select } from 'src/ui/select';
@@ -53,7 +53,9 @@ export const ArticleParamsForm = ({
 	return (
 		<>
 			<ArrowButton isOpen={isOpen} onClick={handleArrowClick} />
-			<aside className={styles.container} data-open={isOpen}>
+			<aside
+				className={`${styles.container} ${isOpen ? styles.container_open : ''}`}
+				data-open={isOpen}>
 				<form
 					className={styles.form}
 					onSubmit={handleApply}
