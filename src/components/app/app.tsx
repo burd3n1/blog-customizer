@@ -2,11 +2,11 @@ import { CSSProperties, useState } from 'react';
 import clsx from 'clsx';
 
 import { Article } from '../article/Article';
-import { ArticleParamsForm } from '../article-params-form/ArticleParamsForm';
+import { ArticleParamsForm } from 'components/article-params-form';
 import {
 	defaultArticleState,
 	ArticleStateType,
-} from './../../constants/articleProps';
+} from 'src/constants/articleProps';
 
 import styles from './app.module.scss';
 
@@ -32,7 +32,7 @@ export const App = () => {
 			}>
 			<ArticleParamsForm
 				onApplyState={handleApplyState}
-				defaultState={appliedState}
+				defaultState={defaultArticleState}
 			/>
 			<Article />
 		</main>
