@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { ArrowButton } from 'src/ui/arrow-button';
 import { Button } from 'src/ui/button';
 import { Select } from 'src/ui/select';
 import { RadioGroup } from 'src/ui/radio-group';
+import { Separator } from 'src/ui/separator';
+import { Text } from 'src/ui/text';
+import { useOutsideClickClose } from 'src/ui/select/hooks/useOutsideClickClose';
 import {
 	fontFamilyOptions,
 	fontColors,
@@ -25,6 +28,13 @@ export const ArticleParamsForm = ({
 }: ArticleParamsFormProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [formState, setFormState] = useState<ArticleStateType>(defaultState);
+	const formRef = useRef<HTMLDivElement>(null);
+
+	useOutsideClickClose({
+		isOpen,
+		rootRef: formRef,
+		onChange: setIsOpen,
+	});
 
 	const handleArrowClick = () => {
 		setIsOpen(!isOpen);
@@ -54,12 +64,16 @@ export const ArticleParamsForm = ({
 		<>
 			<ArrowButton isOpen={isOpen} onClick={handleArrowClick} />
 			<aside
+				ref={formRef}
 				className={`${styles.container} ${isOpen ? styles.container_open : ''}`}
 				data-open={isOpen}>
 				<form
 					className={styles.form}
 					onSubmit={handleApply}
 					onReset={handleReset}>
+					<Text as='h2' size={31} weight={800} family='open-sans' uppercase>
+						Задайте параметры
+					</Text>
 					<Select
 						title='Шрифт'
 						options={fontFamilyOptions}
@@ -79,6 +93,7 @@ export const ArticleParamsForm = ({
 						selected={formState.fontColor}
 						onChange={(option) => handleFormChange('fontColor', option)}
 					/>
+					<Separator />
 					<Select
 						title='Цвет фона'
 						options={backgroundColors}
